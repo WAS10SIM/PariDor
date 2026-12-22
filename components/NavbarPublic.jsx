@@ -19,7 +19,7 @@ function NavbarPublic() {
       setScrolled(window.scrollY > 80);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll(); window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -28,17 +28,17 @@ function NavbarPublic() {
 
   // Classes dynamiques selon le scroll et la page avec shrinkage
   const navClasses = `fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
-    scrolled || !isHomePage
+    scrolled || !isHomePage || isOpen
       ? "bg-[#FAF8F5]/95 backdrop-blur-lg shadow-md"
       : "bg-transparent"
   }`;
 
   const textClasses = `transition-colors duration-300 ${
-    scrolled || !isHomePage ? "text-[#1E1E1E]" : "text-white"
+    scrolled || !isHomePage || isOpen ? "text-[#1E1E1E]" : "text-white"
   }`;
 
   // Logo blanc sur hero, couleur sur fond clair
-  const logoFilter = scrolled || !isHomePage ? "" : "brightness(0) invert(1)";
+  const logoFilter = "";
 
   const totalItems = items.reduce((sum, item) => sum + (item.quantity || 1), 0);
 
@@ -53,7 +53,7 @@ function NavbarPublic() {
   return (
     <nav className={navClasses} suppressHydrationWarning>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" suppressHydrationWarning>
-        <div className={`flex items-center justify-between transition-all duration-300 ${scrolled || !isHomePage ? 'h-16' : 'h-20'}`} suppressHydrationWarning>
+        <div className={`flex items-center justify-between transition-all duration-300 ${scrolled || !isHomePage || isOpen ? 'h-16' : 'h-20'}`} suppressHydrationWarning>
           {/* Logo avec animation hover dorée */}
           <Link href="/" className="flex-shrink-0 group/logo" prefetch>
             <motion.div
@@ -70,7 +70,7 @@ function NavbarPublic() {
                 alt="Pari D'Or - Logo - Meubles et literie haut de gamme marocains"
                 width={140}
                 height={60}
-                className="h-14 w-auto object-contain transition-all duration-300 group-hover/logo:brightness-110"
+                className="h-12 w-auto object-contain rounded-xl bg-[#141414] px-2 py-0.5 shadow-md ring-1 ring-[#C7A451]/70 transition-all duration-300 group-hover/logo:brightness-110"
                 style={{ 
                   filter: logoFilter,
                   maxHeight: "56px"
@@ -170,7 +170,7 @@ function NavbarPublic() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className={`lg:hidden ${textClasses} p-2 rounded-md hover:bg-white/10 transition-colors duration-200 active:scale-95`}
+            className="lg:hidden text-[#1A1A1A] bg-[#FAF8F5]/95 shadow-md ring-1 ring-black/10 p-2.5 rounded-full hover:bg-[#C7A451] transition-colors duration-200 active:scale-95"
             aria-label="Menu mobile"
           >
             <div className={`transition-transform duration-300 ${isOpen ? 'rotate-90' : ''}`}>
