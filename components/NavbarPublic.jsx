@@ -29,7 +29,7 @@ function NavbarPublic() {
   // Classes dynamiques selon le scroll et la page avec shrinkage
   const navClasses = `fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
     scrolled || !isHomePage || isOpen
-      ? "bg-[#FAF8F5]/95 backdrop-blur-lg shadow-md"
+      ? "bg-[#FAF8F5] shadow-md"
       : "bg-transparent"
   }`;
 
@@ -190,7 +190,7 @@ function NavbarPublic() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
+              className="fixed inset-0 h-[100dvh] w-[100vw] bg-black/50 z-[60] lg:hidden"
             />
             <motion.div
               initial={{ x: "100%" }}
