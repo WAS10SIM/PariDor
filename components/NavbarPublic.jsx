@@ -197,7 +197,7 @@ function NavbarPublic() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#FAF8F5]/98 backdrop-blur-xl z-50 lg:hidden shadow-2xl border-l border-[#C7A451]/20 overflow-y-auto"
+              className="fixed top-0 right-0 h-[100dvh] max-h-[100dvh] w-80 max-w-[85vw] bg-[#FAF8F5] z-[70] lg:hidden shadow-2xl border-l border-[#C7A451]/20 overflow-y-auto overscroll-contain"
             >
               <div className="px-6 py-8 space-y-4">
                 {/* Close Button */}
