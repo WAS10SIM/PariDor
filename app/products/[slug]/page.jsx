@@ -62,8 +62,8 @@ export default function ProductPage({ params }) {
   return (
       <div className="min-h-[80vh] bg-[#FAF8F5]">
       {/* Hero Product */}
-      <section className="relative h-[60vh] overflow-hidden">
-        <AnimatePresence mode="wait">
+      <section className="relative h-[60vh] overflow-hidden bg-[#EDE6DA]">
+        {(product.variants || []).map((c) => c.image ? (<Image key={c.key} src={c.image} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" loading="eager" aria-hidden="true" className={`object-cover transition-opacity duration-500 ${c.image === displayImage ? "opacity-100" : "opacity-0"}`} />) : null)}<AnimatePresence initial={false}>
           <motion.div 
             key={displayImage} 
             initial={{ opacity: 0, scale: 0.98 }} 
@@ -105,8 +105,8 @@ export default function ProductPage({ params }) {
         <div className="mx-auto max-w-4xl px-6">
           <div className="grid gap-12 lg:grid-cols-2">
             {/* Product Image */}
-            <div className="relative h-96 overflow-hidden rounded-3xl">
-              <AnimatePresence mode="wait">
+            <div className="relative h-96 overflow-hidden rounded-3xl bg-[#EDE6DA]">
+              {(product.variants || []).map((c) => c.image ? (<Image key={c.key} src={c.image} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" loading="eager" aria-hidden="true" className={`object-cover transition-opacity duration-500 ${c.image === displayImage ? "opacity-100" : "opacity-0"}`} />) : null)}<AnimatePresence initial={false}>
                 <motion.div 
                   key={displayImage} 
                   initial={{ opacity: 0, scale: 0.98 }} 
