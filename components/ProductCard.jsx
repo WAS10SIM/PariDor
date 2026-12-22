@@ -28,8 +28,8 @@ export default function ProductCard({
         {/* Content Section */}
         <div className="flex flex-col gap-2 flex-grow">
           {/* Image Container - Fixed Height */}
-          <div className="relative w-full h-[280px] overflow-hidden rounded-xl mb-3 flex-shrink-0">
-            <AnimatePresence mode="wait">
+          <div className="relative w-full h-[280px] overflow-hidden rounded-xl mb-3 flex-shrink-0 bg-[#EDE6DA]">
+            {(product.variants || []).map((c) => c.image ? (<Image key={c.key} src={c.image} alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="eager" aria-hidden="true" className={`object-cover transition-opacity duration-500 ${c.image === displayImage ? "opacity-100" : "opacity-0"}`} />) : null)}<AnimatePresence initial={false}>
               <motion.div 
                 key={displayImage} 
                 initial={{ opacity: 0, scale: 0.98 }} 
