@@ -91,3 +91,5 @@ module.exports = nextConfig;
 nextConfig.outputFileTracingIncludes = {
   '/api/checkout': ['./node_modules/stripe/esm/**/*'],
 };
+
+nextConfig.images = { ...nextConfig.images, qualities: [75, 85] };
