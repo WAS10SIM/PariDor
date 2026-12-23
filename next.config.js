@@ -87,3 +87,7 @@ const nextConfig = {
 };
 
 module.exports = nextConfig;
+
+nextConfig.outputFileTracingIncludes = {
+  '/api/checkout': ['./node_modules/stripe/esm/**/*'],
+};
