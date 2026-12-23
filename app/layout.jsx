@@ -95,19 +95,7 @@ export default function RootLayout({ children }) {
         <meta name="theme-color" content="#C7A451" />
         
         {/* Preload de l'image hero pour améliorer LCP */}
-        <link 
-          rel="preload" 
-          as="image" 
-          href="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2016&q=80"
-          fetchPriority="high"
-        />
         {/* Preload du logo pour le loader */}
-        <link 
-          rel="preload" 
-          as="image" 
-          href="/logo.png"
-          fetchPriority="high"
-        />
         
         {/* Scripts d'optimisation */}
         <script
