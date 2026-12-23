@@ -43,7 +43,7 @@ export default function ProductCard({
                   alt={`${product.title || 'Produit'} - ${product.category} - Pari D'Or - Meubles haut de gamme marocains`}
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  priority={index < 3}
+                  loading="lazy"
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   loading={index < 3 ? "eager" : "lazy"}
                   fetchPriority={index < 3 ? "high" : "auto"}

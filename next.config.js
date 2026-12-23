@@ -27,7 +27,7 @@ const nextConfig = {
       },
     ],
     formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 31536000,
   },
@@ -46,7 +46,7 @@ const nextConfig = {
   },
   // Headers pour cache optimisé
   async headers() {
-    return [
+    return [ { source: "/_next/static/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }, { source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }, { source: "/logo.png", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       {
         source: '/:path*.(jpg|jpeg|png|webp|avif|svg|gif|ico)',
         headers: [
@@ -92,4 +92,4 @@ nextConfig.outputFileTracingIncludes = {
   '/api/checkout': ['./node_modules/stripe/esm/**/*'],
 };
 
-nextConfig.images = { ...nextConfig.images, qualities: [75, 85] };
+nextConfig.images = { ...nextConfig.images, qualities: [70, 75] };

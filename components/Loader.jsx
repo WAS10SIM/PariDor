@@ -100,7 +100,7 @@ export default function Loader() {
                   width={200}
                   height={85}
                   className="h-20 w-auto object-contain mx-auto"
-                  priority
+                  loading="lazy"
                   fetchPriority="high"
                   style={{
                     filter: 'drop-shadow(0 0 20px rgba(199, 164, 81, 0.4))',

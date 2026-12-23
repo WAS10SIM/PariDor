@@ -19,14 +19,14 @@ function Hero() {
         transition={{ duration: 0.3, ease: "easeOut" }}
       >
         <Image
-          src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2016&q=80"
+          src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=75"
           alt="Showroom de meubles haut de gamme Pari Dor - Canapés, matelas et mobilier de luxe marocain - Agadir, Maroc"
           fill
           className="object-cover"
           priority
           fetchPriority="high"
-          sizes="100vw"
-          quality={85}
+          sizes="(max-width: 1600px) 100vw, 1600px"
+          quality={75}
         />
         {/* Gradient Overlay - Plus foncé pour meilleur contraste */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/50" />

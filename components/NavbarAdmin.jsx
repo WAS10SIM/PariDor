@@ -26,7 +26,7 @@ export default function NavbarAdmin({ onRefresh }) {
               width={140}
               height={60}
               className="h-14 w-auto object-contain"
-              priority
+              loading="lazy"
             />
           </div>
 

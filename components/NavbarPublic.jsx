@@ -75,7 +75,7 @@ function NavbarPublic() {
                   filter: logoFilter,
                   maxHeight: "56px"
                 }}
-                priority
+                loading="lazy"
               />
             </motion.div>
           </Link>
