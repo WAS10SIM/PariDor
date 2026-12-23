@@ -131,17 +131,7 @@ export default function Footer() {
             <p className="text-sm text-gray-500 text-center md:text-left">
               © {currentYear} <span className="text-[#C7A451]">Pari D'Or</span>. Tous droits réservés.
             </p>
-            <div className="flex space-x-6 text-sm text-gray-500">
-              <Link href="/mentions-legales" className="hover:text-[#C7A451] transition-colors">
-                Mentions légales
-              </Link>
-              <Link href="/politique-confidentialite" className="hover:text-[#C7A451] transition-colors">
-                Confidentialité
-              </Link>
-              <Link href="/cgv" className="hover:text-[#C7A451] transition-colors">
-                CGV
-              </Link>
-            </div>
+            
           </div>
         </div>
       </div>
