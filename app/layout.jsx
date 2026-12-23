@@ -90,7 +90,7 @@ export default function RootLayout({ children }) {
         
         {/* Manifest et favicon avec animation */}
         <link rel="manifest" href="/manifest.json" />
-        <link rel="icon" type="image/png" href="/favicon.ico" />
+        <link rel="icon" type="image/png" href="/logo.png" />
         <link rel="apple-touch-icon" href="/logo.png" />
         <meta name="theme-color" content="#C7A451" />
         
@@ -148,7 +148,7 @@ export default function RootLayout({ children }) {
                   favicon = document.createElement('link');
                   favicon.rel = 'icon';
                   favicon.type = 'image/png';
-                  favicon.href = '/favicon.ico';
+                  favicon.href = '/logo.png';
                   document.head.appendChild(favicon);
                 }
                 
