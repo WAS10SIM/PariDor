@@ -4,7 +4,7 @@ import handler from "./.open-next/worker.js";
 const TTL_SECONDS = 3600;
 const STALE_SECONDS = 86400;
 const CANONICAL_HOME = "https://paridor.getwass.dpdns.org/";
-const BYPASS_PREFIXES = ["/api", "/admin", "/cart", "/checkout", "/account", "/login", "/_next"];
+const BYPASS_PREFIXES = ["/api", "/admin", "/cart", "/checkout", "/account", "/login", "/_next", "/panier", "/commande"];
 
 type Ctx = { waitUntil: (promise: Promise<unknown>) => void };
 
