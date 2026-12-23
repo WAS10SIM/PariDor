@@ -13,8 +13,9 @@ function isCacheable(request: Request): boolean {
   const url = new URL(request.url);
   if (url.search) return false;
   if (BYPASS_PREFIXES.some((p) => url.pathname === p || url.pathname.startsWith(p + "/"))) return false;
+  if (/\.[a-z0-9]+$/i.test(url.pathname)) return false;
   const accept = request.headers.get("accept") || "";
-  if (!accept.includes("text/html")) return false;
+  if (accept && !accept.includes("text/html") && !accept.includes("*/*")) return false;
   if (request.headers.has("rsc") || request.headers.has("next-router-state-tree") || request.headers.has("next-router-prefetch")) return false;
   if ((request.headers.get("purpose") || "").includes("prefetch")) return false;
   const cookie = request.headers.get("cookie") || "";
