@@ -41,7 +41,8 @@ async function fetchAndStore(request: Request, env: unknown, ctx: Ctx, cache: Ca
   if (response.status !== 200 || !contentType.includes("text/html") || response.headers.has("set-cookie") || /private|no-store|no-cache/i.test(cacheControl)) {
     return withEdgeHeaders(response, "BYPASS");
   }
-  const stored = new Response(response.body, response);
+  const body = await response.text();
+  const stored = new Response(body, response);
   stored.headers.set("cache-control", `public, max-age=${TTL_SECONDS + STALE_SECONDS}, s-maxage=${TTL_SECONDS}, stale-while-revalidate=${STALE_SECONDS}`);
   stored.headers.set("x-cached-at", String(Date.now()));
   stored.headers.delete("set-cookie");
@@ -65,7 +66,7 @@ async function fetchHandler(request: Request, env: unknown, ctx: Ctx): Promise<R
     const cachedAt = Number(hit.headers.get("x-cached-at") || 0);
     const age = cachedAt ? Math.max(0, Math.floor((Date.now() - cachedAt) / 1000)) : TTL_SECONDS + 1;
     if (age < TTL_SECONDS) return withEdgeHeaders(hit, "HIT", age);
-    ctx.waitUntil(fetchAndStore(new Request(key), env, ctx, cache, key).then((r) => r.body?.cancel()).catch(() => undefined));
+    ctx.waitUntil(fetchAndStore(new Request(key), env, ctx, cache, key).then((r) => r.text()).catch(() => undefined));
     return withEdgeHeaders(hit, "STALE", age);
   }
   return fetchAndStore(request, env, ctx, cache, key);
@@ -75,6 +76,6 @@ export default {
   fetch: fetchHandler,
   async scheduled(_event: unknown, env: unknown, ctx: Ctx): Promise<void> {
     const request = new Request(CANONICAL_HOME, { headers: { accept: "text/html" } });
-    ctx.waitUntil(fetchHandler(request, env, ctx).then((r) => r.body?.cancel()).catch(() => undefined));
+    ctx.waitUntil(fetchHandler(request, env, ctx).then((r) => r.text()).catch(() => undefined));
   },
 };
